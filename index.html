@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом! Просьба к учителю русского</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: radial-gradient(circle at 50% 0%, #1b2a4a 0%, #0a0f1f 55%, #05070d 100%);
+    color: #eaf0ff;
+    font-family: 'Montserrat', system-ui, sans-serif;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Снежный наст внизу */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 140px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.16) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Канвасы */
+  #snow, #fw {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #snow { z-index: 0; }
+  #fw   { z-index: 1; }
+
+  /* Гирлянда */
+  .garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 24px 18px, #ffd966 6px, transparent 7px) 0 0 / 80px 36px repeat-x,
+      radial-gradient(circle at 52px 18px, #ff6b6b 6px, transparent 7px) 0 0 / 80px 36px repeat-x,
+      radial-gradient(circle at 8px 18px, #6ee7a8 6px, transparent 7px) 0 0 / 80px 36px repeat-x,
+      linear-gradient(to bottom, transparent 14px, rgba(255,215,130,0.25) 16px, transparent 18px);
+    filter: drop-shadow(0 0 12px rgba(255,215,130,0.5));
+    animation: garlandTwinkle 1.8s infinite alternate;
+  }
+
+  @keyframes garlandTwinkle {
+    from { opacity: 0.75; filter: drop-shadow(0 0 8px rgba(255,215,130,0.4)); }
+    to   { opacity: 1;    filter: drop-shadow(0 0 18px rgba(255,215,130,0.8)); }
+  }
+
+  /* Карточка */
+  .card {
+    position: relative;
+    z-index: 3;
+    max-width: 620px;
+    margin: 20px;
+    padding: 46px 36px 34px;
+    text-align: center;
+    border-radius: 32px;
+    background: rgba(18, 28, 50, 0.58);
+    border: 1px solid rgba(255, 215, 130, 0.35);
+    box-shadow:
+      0 30px 90px rgba(0,0,0,0.7),
+      0 0 60px rgba(255, 200, 80, 0.12),
+      inset 0 1px 0 rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    animation: cardIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    overflow: visible;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Снежная шапка на карточке */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 8%;
+    width: 84%;
+    height: 34px;
+    background: radial-gradient(ellipse at 50% 30%, #fff 0%, rgba(255,255,255,0.9) 25%, rgba(255,255,255,0) 70%);
+    filter: blur(3px);
+    border-radius: 50%;
+    opacity: 0.95;
+    pointer-events: none;
+  }
+
+  .corner-tree {
+    position: absolute;
+    top: -28px;
+    right: 20px;
+    font-size: 48px;
+    filter: drop-shadow(0 0 12px rgba(110, 231, 168, 0.6));
+    animation: sway 3s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+    pointer-events: none;
+  }
+
+  @keyframes sway {
+    from { transform: rotate(-6deg); }
+    to   { transform: rotate(6deg); }
+  }
+
+  /* Ёлочный шар с оценкой */
+  .ornament {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    font-size: 44px;
+    font-weight: 800;
+    color: #1a1205;
+    background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd966 45%, #e6a100 100%);
+    border: 2px solid #fff3b0;
+    border-radius: 50%;
+    box-shadow: 0 0 34px rgba(255,215,100,0.55), inset 0 2px 10px rgba(255,255,255,0.8);
+    position: relative;
+  }
+
+  .ornament::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 2px;
+    height: 30px;
+    background: linear-gradient(to bottom, rgba(255,215,130,0.1), #ffd966);
+    transform: translateX(-50%);
+  }
+
+  .ny-sub {
+    margin: 0 0 8px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffd966;
+    opacity: 0.9;
+    text-shadow: 0 0 12px rgba(255,215,100,0.4);
+  }
+
+  h1 {
+    font-family: 'Marck Script', cursive;
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    font-weight: 400;
+    background: linear-gradient(90deg, #fff3b0, #ffd966, #ffe9a8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgba(255,215,100,0.25));
+  }
+
+  .sub {
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0 0 26px;
+    color: #c9d6ee;
+  }
+
+  .mark {
+    display: inline-block;
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffd966;
+    padding: 0 4px;
+    text-shadow: 0 0 18px rgba(255,215,100,0.7);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px 38px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: 0.3px;
+  }
+
+  .yes {
+    color: #0b1a0f;
+    background: linear-gradient(135deg, #ffe28a 0%, #ffc94d 45%, #6ee7a8 100%);
+    box-shadow: 0 14px 34px rgba(255, 200, 70, 0.35), inset 0 0 0 1px rgba(255,255,255,0.2);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+
+  .yes:hover {
+    transform: translateY(-3px) scale(1.05);
+    filter: brightness(1.08);
+    box-shadow: 0 20px 46px rgba(255,200,70,0.55);
+  }
+
+  .yes:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .no {
+    color: #ffd7d7;
+    background: rgba(255, 90, 90, 0.12);
+    border: 1px solid rgba(255, 120, 120, 0.45);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    transition: transform 0.16s ease-out, background 0.2s ease;
+  }
+
+  .no:hover {
+    background: rgba(255,90,90,0.2);
+  }
+
+  .hint {
+    margin: 22px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #aebcd6;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 32px 20px 24px; }
+    h1 { font-size: 24px; }
+    .sub { font-size: 16px; }
+    .btn { padding: 13px 26px; font-size: 16px; }
+    .ornament { width: 72px; height: 72px; font-size: 36px; }
+    .corner-tree { font-size: 38px; top: -22px; right: 12px; }
+  }
+
+  @media (max-height: 700px) {
+    .card { padding: 28px 24px 22px; }
+    .ornament { width: 70px; height: 70px; font-size: 36px; margin-bottom: 8px; }
+    h1 { font-size: 26px; }
+    .sub { font-size: 16px; margin-bottom: 18px; }
+    .btn { padding: 12px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="fw"></canvas>
+<div class="garland"></div>
+
+<main class="card">
+  <div class="corner-tree">🎄</div>
+  <div class="ornament">4</div>
+  <p class="ny-sub">🎄 С наступающим Новым годом! 🎄</p>
+  <h1>Уважаемый учитель русского языка!</h1>
+  <p class="sub">
+    Поставьте, пожалуйста, <span class="mark">4</span> за четверть 🙏
+  </p>
+  <div class="buttons">
+    <button id="yes" class="btn yes">Да, конечно</button>
+    <button id="no" class="btn no">Нет</button>
+  </div>
+  <p class="hint" id="hint">Кнопка «Нет» стесняется 😅</p>
+</main>
+
+<script>
+/* ============================================================
+   1. СНЕГ
+   ============================================================ */
+const snowCanvas = document.getElementById('snow');
+const sctx = snowCanvas.getContext('2d');
+let sw, sh, flakes = [];
+
+function initSnow() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  sw = window.innerWidth;
+  sh = window.innerHeight;
+
+  snowCanvas.width  = sw * dpr;
+  snowCanvas.height = sh * dpr;
+  snowCanvas.style.width  = sw + 'px';
+  snowCanvas.style.height = sh + 'px';
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  flakes = [];
+  const count = Math.floor(sw / 7);
+  for (let i = 0; i < count; i++) {
+    flakes.push({
+      x: Math.random() * sw,
+      y: Math.random() * sh,
+      r: 1 + Math.random() * 3,
+      speed: 0.5 + Math.random() * 1.6,
+      drift: (Math.random() - 0.5) * 0.7,
+      alpha: 0.3 + Math.random() * 0.7
+    });
+  }
+}
+
+function drawSnow() {
+  sctx.clearRect(0, 0, sw, sh);
+
+  for (const f of flakes) {
+    f.y += f.speed;
+    f.x += f.drift;
+
+    if (f.y > sh + 5) { f.y = -5; f.x = Math.random() * sw; }
+    if (f.x < -5) f.x = sw + 5;
+    if (f.x > sw + 5) f.x = -5;
+
+    sctx.beginPath();
+    sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    sctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+    sctx.fill();
+  }
+
+  requestAnimationFrame(drawSnow);
+}
+
+initSnow();
+requestAnimationFrame(drawSnow);
+
+/* ============================================================
+   2. САЛЮТ
+   ============================================================ */
+const fwCanvas = document.getElementById('fw');
+const fctx = fwCanvas.getContext('2d');
+let fwW, fwH;
+let particles = [], rockets = [];
+let fwActive = false;
+let fwLast = 0;
+
+function initFw() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fwW = window.innerWidth;
+  fwH = window.innerHeight;
+
+  fwCanvas.width  = fwW * dpr;
+  fwCanvas.height = fwH * dpr;
+  fwCanvas.style.width  = fwW + 'px';
+  fwCanvas.style.height = fwH + 'px';
+  fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+initFw();
+
+function festiveHue() {
+  const base = [45, 50, 0, 350, 120, 130, 200, 210, 280, 300];
+  return base[Math.floor(Math.random() * base.length)] + (Math.random() * 30 - 15);
+}
+
+function burst(x, y, hue) {
+  const n = 70 + Math.random() * 70;
+
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = Math.pow(Math.random(), 0.5) * 6.5 + 0.8;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp,
+      life: 1,
+      decay: 0.008 + Math.random() * 0.016,
+      size: 1 + Math.random() * 2,
+      color: `hsl(${hue + (Math.random() * 50 - 25)}, 100%, ${55 + Math.random() * 25}%)`
+    });
+  }
+}
+
+function launchRocket() {
+  rockets.push({
+    x: fwW * (0.12 + Math.random() * 0.76),
+    y: fwH + 10,
+    targetY: fwH * (0.10 + Math.random() * 0.35),
+    vy: -(7 + Math.random() * 3),
+    hue: festiveHue()
+  });
+}
+
+function fwLoop(now) {
+  if (!fwActive) return;
+
+  const dt = Math.min((now - fwLast) / 16.67, 3);
+  fwLast = now;
+
+  /* Мягкое затухание шлейфа без затемнения фона */
+  fctx.globalCompositeOperation = 'destination-out';
+  fctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+  fctx.fillRect(0, 0, fwW, fwH);
+
+  fctx.globalCompositeOperation = 'lighter';
+
+  /* Ракеты */
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.y += r.vy * dt;
+
+    fctx.beginPath();
+    fctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+    fctx.fillStyle = `hsl(${r.hue}, 100%, 75%)`;
+    fctx.fill();
+
+    if (r.y <= r.targetY) {
+      burst(r.x, r.y, r.hue);
+      rockets.splice(i, 1);
+    }
+  }
+
+  /* Частицы */
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 0.06 * dt;
+    p.vx *= 0.985;
+    p.vy *= 0.985;
+    p.life -= p.decay * dt;
+
+    if (p.life <= 0 || p.y > fwH + 60) {
+      particles.splice(i, 1);
+      continue;
+    }
+
+    fctx.globalAlpha = Math.max(p.life, 0);
+    fctx.fillStyle = p.color;
+    fctx.beginPath();
+    fctx.arc(p.x, p.y, p.size * p.life + 0.3, 0, Math.PI * 2);
+    fctx.fill();
+  }
+
+  fctx.globalAlpha = 1;
+  fctx.globalCompositeOperation = 'source-over';
+
+  requestAnimationFrame(fwLoop);
+}
+
+function startFireworks() {
+  if (fwActive) return;
+
+  fwActive = true;
+  initFw();
+  fwLast = performance.now();
+  requestAnimationFrame(fwLoop);
+
+  for (let i = 0; i < 5; i++) {
+    setTimeout(launchRocket, i * 140);
+  }
+
+  let count = 0;
+  const total = 40;
+
+  const timer = setInterval(() => {
+    launchRocket();
+    if (++count >= total) clearInterval(timer);
+  }, 210);
+
+  setTimeout(() => {
+    for (let i = 0; i < 10; i++) {
+      setTimeout(launchRocket, i * 100);
+    }
+  }, total * 210 + 200);
+
+  /* Останавливаем салют через 25 секунд, чтобы не грузить процессор */
+  setTimeout(() => {
+    fwActive = false;
+  }, 25000);
+}
+
+/* При ресайзе */
+window.addEventListener('resize', () => {
+  initSnow();
+
+  if (fwActive) {
+    initFw();
+    particles = [];
+    rockets = [];
+  } else {
+    initFw();
+  }
+});
+
+/* ============================================================
+   3. КНОПКА «НЕТ», КОТОРАЯ УБЕГАЕТ
+   ============================================================ */
+const yesBtn = document.getElementById('yes');
+const noBtn  = document.getElementById('no');
+const hint   = document.getElementById('hint');
+const card   = document.querySelector('.card');
+
+let mx = -9999, my = -9999;
+let dodges = 0;
+let lastDodge = 0;
+let finished = false;
+
+/* Возвращает исходный прямоугольник кнопки без учёта transform */
+function getOriginalRect(el) {
+  const prevTransition = el.style.transition;
+  const prevTransform  = el.style.transform;
+
+  el.style.transition = 'none';
+  el.style.transform  = 'none';
+
+  const r = el.getBoundingClientRect();
+
+  el.style.transition = prevTransition;
+  el.style.transform  = prevTransform;
+
+  return { x: r.left, y: r.top, w: r.width, h: r.height };
+}
+
+function updateHint() {
+  if (dodges === 0) {
+    hint.textContent = 'Кнопка «Нет» стесняется 😅';
+  } else if (dodges < 4) {
+    hint.textContent = `Убегает! Попытка ${dodges}`;
+  } else if (dodges < 10) {
+    hint.textContent = `Попыток: ${dodges}. Может, «Да»? 🙂`;
+  } else {
+    hint.textContent = '«Нет» неуловима! 🏃‍♂️💨';
+  }
+}
+
+function dodge() {
+  if (finished) return;
+
+  const orig = getOriginalRect(noBtn);
+  const pad = 16;
+
+  const maxX = Math.max(pad, window.innerWidth  - orig.w - pad);
+  const maxY = Math.max(pad, window.innerHeight - orig.h - pad);
+
+  let nx = pad, ny = pad, tries = 0;
+
+  do {
+    nx = pad + Math.random() * (maxX - pad);
+    ny = pad + Math.random() * (maxY - pad);
+    tries++;
+  } while (
+    Math.hypot(nx + orig.w / 2 - mx, ny + orig.h / 2 - my) < 260 &&
+    tries < 70
+  );
+
+  noBtn.style.transform = `translate(${nx - orig.x}px, ${ny - orig.y}px)`;
+
+  dodges++;
+  updateHint();
+}
+
+window.addEventListener('pointermove', (e) => {
+  mx = e.clientX;
+  my = e.clientY;
+
+  if (finished) return;
+
+  const r = noBtn.getBoundingClientRect();
+  const d = Math.hypot(
+    mx - (r.left + r.width / 2),
+    my - (r.top  + r.height / 2)
+  );
+
+  const now = performance.now();
+
+  if (d < 100 && now - lastDodge > 110) {
+    lastDodge = now;
+    dodge();
+  }
+}, { passive: true });
+
+noBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  dodge();
+});
+
+noBtn.addEventListener('click', (e) => e.preventDefault());
+
+/* ============================================================
+   4. КНОПКА «ДА»
+   ============================================================ */
+yesBtn.addEventListener('click', () => {
+  if (finished) return;
+  finished = true;
+
+  card.innerHTML = `
+    <div class="corner-tree">🎅</div>
+    <div class="ornament">🎉</div>
+    <p class="ny-sub">🎄 С Новым годом! 🎄</p>
+    <h1>Спасибо большое!</h1>
+    <p class="sub">
+      Вы самый лучший учитель русского языка!<br>
+      Четвёрка за четверть — честно заслужена 😄
+    </p>
+    <p class="hint">Салют в вашу честь! 🎆</p>
+  `;
+
+  startFireworks();
+});
+</script>
+
+</body>
+</html>
